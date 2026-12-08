@@ -6,9 +6,9 @@ local root_markers = {
   ".git",
 }
 
-local function monorepo_root_dir(bufnr, on_dir)
+local function workspace_root_dir(bufnr, on_dir)
   local fname = vim.api.nvim_buf_get_name(bufnr)
-  on_dir(vim.fs.root(fname, root_markers))
+  on_dir(vim.fs.root(fname, "tsconfig.json") or vim.fs.root(fname, root_markers))
 end
 
 local watch_options = {
@@ -23,6 +23,10 @@ local watch_options = {
     "**/build",
     "**/.next",
     "**/coverage",
+    "**/.turbo",
+    "**/.devenv",
+    "**/.direnv",
+    "**/.claude",
   },
 }
 
@@ -52,7 +56,7 @@ local vtsls_settings = {
 local typescript_settings = {
   preferences = {
     includePackageJsonAutoImports = "auto",
-    importModuleSpecifier = "non-relative",
+    importModuleSpecifier = "shortest",
     preferTypeOnlyAutoImports = true,
   },
   disableAutomaticTypeAcquisition = true,
@@ -63,7 +67,7 @@ local typescript_settings = {
   },
   validate = { enable = true },
   tsserver = {
-    maxTsServerMemory = 8192,
+    maxTsServerMemory = 12288,
     watchOptions = watch_options,
   },
   inlayHints = inlay_hints_off,
@@ -80,7 +84,7 @@ return {
   opts = {
     servers = {
       vtsls = {
-        root_dir = monorepo_root_dir,
+        root_dir = workspace_root_dir,
         settings = {
           complete_function_calls = true,
           vtsls = vtsls_settings,
