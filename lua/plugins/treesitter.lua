@@ -16,6 +16,7 @@ return {
           "html",
           "javascript",
           "ruby",
+          "rust",
           "tsx",
           "typescript",
           "yaml",
