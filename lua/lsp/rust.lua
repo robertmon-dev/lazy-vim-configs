@@ -8,14 +8,13 @@ return {
         server = {
           default_settings = {
             ["rust-analyzer"] = {
-              checkOnSave = {
-                allFeatures = true,
+              checkOnSave = true,
+              check = {
                 command = "clippy",
                 extraArgs = { "--no-deps" },
               },
               cargo = {
                 allFeatures = true,
-                loadOutDirsFromCheck = true,
                 buildScripts = {
                   enable = true,
                 },
@@ -35,6 +34,14 @@ return {
         },
       }
     end,
+  },
+  {
+    "neovim/nvim-lspconfig",
+    opts = {
+      servers = {
+        rust_analyzer = { enabled = false },
+      },
+    },
   },
   {
     "Saecki/crates.nvim",
