@@ -137,19 +137,19 @@ local keymaps = {
     { "<leader>gm", git_funcs.move_commits_to_branch, { desc = "Git move commits to branch" } },
     { "<leader>gD", git_funcs.delete_commits, { desc = "Git remove commits from branch" } },
 
-    { "<leader>gpc", "<cmd>split | term gh pr create<cr>", { desc = "GH: Create PR (interactive)" } },
+    { "<leader>gpc", "<cmd>split | term gh pr create<cr>", { desc = "GH: Create PR" } },
+    { "<leader>gpo", "<cmd>split | term gh pr checkout<cr>", { desc = "GH: Checkout PR" } },
     { "<leader>gpl", "<cmd>split | term gh pr list<cr>", { desc = "GH: List PRs" } },
     { "<leader>gps", "<cmd>split | term gh pr status<cr>", { desc = "GH: PR status" } },
-    { "<leader>gpc", "<cmd>split | term gh pr checkout<cr>", { desc = "GH: Checkout PR" } },
     { "<leader>gpm", "<cmd>split | term gh pr merge<cr>", { desc = "GH: Merge PR" } },
-    { "<leader>gpw", "<cmd>!gh pr view --web<cr>", { desc = "GH: Open current PR in browser" } },
+    { "<leader>gpw", "<cmd>!gh pr view --web<cr>", { desc = "GH: View PR in browser" } },
 
     { "<leader>gic", "<cmd>split | term gh issue create<cr>", { desc = "GH: Create issue" } },
     { "<leader>gil", "<cmd>split | term gh issue list<cr>", { desc = "GH: List issues" } },
-    { "<leader>giw", "<cmd>!gh issue list --web<cr>", { desc = "GH: Open issues in browser" } },
+    { "<leader>giw", "<cmd>!gh issue list --web<cr>", { desc = "GH: View issues in browser" } },
 
+    { "<leader>gx", "<cmd>split | term gh run list<cr>", { desc = "GH: Actions workflow runs" } },
     { "<leader>gw", "<cmd>!gh repo view --web<cr>", { desc = "GH: Open repo in browser" } },
-    { "<leader>gR", "<cmd>split | term gh run list<cr>", { desc = "GH: List Actions runs" } },
 
     { "<leader>fw", "<cmd>Telescope live_grep<cr>", { desc = "Find text in project (Ripgrep)" } },
     { "<leader>fc", "<cmd>Telescope grep_string<cr>", { desc = "Find word under cursor (Ripgrep)" } },
