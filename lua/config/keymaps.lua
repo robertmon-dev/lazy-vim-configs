@@ -68,7 +68,7 @@ local keymaps = {
     { "<leader>gd", "<cmd>Gdiffsplit<cr>", { desc = "Git diff" } },
     { "<leader>ga", "<cmd>Gwrite<cr>", { desc = "Git add (current buffer)" } },
     { "<leader>gA", "<cmd>G add -A<cr>", { desc = "Git add all of the files" } },
-    { "<leader>gc", git_ai_funcs.ai_commit_with_select, { desc = "AI Git commit (Menu)" } },
+    { "<leader>gc", "<cmd>Hydra commit<cr>", { desc = "AI Git commit (hydra)" } },
     {
       "<leader>gC",
       "<cmd>G commit<cr>",
